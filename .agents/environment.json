@@ -2,7 +2,7 @@
   "install": "npm ci --no-audit --no-fund",
   "terminals": [
     {
-      "name": "Next.js Dev",
+      "name": "Portfolio Dev",
       "command": "npm run dev"
     }
   ]

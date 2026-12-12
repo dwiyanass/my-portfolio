@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dwiyana Dharmayasa — Portfolio Website (2026)
 
-## Getting Started
+Website portfolio bilingual (`EN | ID`) yang dibangun dengan **React + Vite + Tailwind CSS v4** mengikuti identitas visual *Portfolio 2026* (Pure White `#FFFFFF`, Deep Charcoal `#1E1E24`, Electric Pastel Yellow `#F4FF7D`, tipografi `Plus Jakarta Sans` + `Inter`).
 
-First, run the development server:
+## Cara Menjalankan di Lokal
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cara Update Konten (Tanpa Ngoprek Kode UI)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Edit Teks, Proyek, Link Video/Musik, atau Sosmed:**
+   - Buka [`src/data/portfolio.ts`](src/data/portfolio.ts).
+   - Isi `SOCIAL_LINKS` untuk menambahkan LinkedIn / Instagram / Behance.
+   - Ganti shortlink `https://q.me-qr.com/...` dengan URL asli Instagram Reels, YouTube, atau link musik *The Last Boulevard* kapan saja.
+2. **Ganti Gambar dengan Export Mentah Figma/Canva:**
+   - Cukup timpa file dengan nama yang sama di dalam folder `public/images/`.
+3. **Update File PDF Unduhan:**
+   - Ganti file `public/Dwiyana-Dharmayasa-Portfolio-2026.pdf` (usahakan ukuran `< 5 MB`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy Gratis (\$0) ke Vercel
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Buat atau buka repository GitHub khusus portfoliomu (misalnya `dwiyanass/my-portfolio`), lalu salin isi folder `portfolio-web/` ini ke root repo tersebut dan push ke branch `main`.
+2. Login ke [vercel.com](https://vercel.com) menggunakan akun GitHub (gratis \$0, tanpa kartu kredit).
+3. Klik **Add New → Project**, pilih repository `dwiyanass/my-portfolio` (atau jika masih memakai `dwiyanass/idea-crafting`, cukup set **Root Directory** ke `portfolio-web`).
+4. Biarkan preset default **Vite** (`npm run build`, output `dist`), lalu klik **Deploy**.
+5. Dalam ±1 menit, website portfolio langsung aktif dengan HTTPS gratis dan otomatis update setiap kali kamu push perubahan baru!
