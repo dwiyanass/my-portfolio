@@ -81,3 +81,52 @@
 .animate-fade-up {
   animation: fadeUp 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Smooth Lenis scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Fluid Scroll-Triggered Fade Up Reveal */
+.scroll-fade-up {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 26px), 0);
+  transition:
+    opacity var(--reveal-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.scroll-fade-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* Magnetic Card smooth elevation shadow */
+.magnetic-card {
+  transform-style: preserve-3d;
+  transition: box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.magnetic-card:hover {
+  z-index: 10;
+  box-shadow: 0 22px 44px -22px rgba(30, 30, 36, 0.28);
+}

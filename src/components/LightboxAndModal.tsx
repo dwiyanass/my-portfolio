@@ -45,6 +45,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
+      data-lenis-prevent
       className="fixed inset-0 z-50 bg-[#1E1E24]/92 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-8"
       onClick={onClose}
     >
@@ -162,10 +163,12 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, lang, o
       role="dialog"
       aria-modal="true"
       aria-label={project.title[lang]}
+      data-lenis-prevent
       className="fixed inset-0 z-50 bg-[#1E1E24]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
       onClick={onClose}
     >
       <div
+        data-lenis-prevent
         className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#1E1E24]/15 shadow-2xl animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
@@ -300,6 +303,7 @@ export const ReelDetailModal: React.FC<ReelDetailModalProps> = ({ reel, lang, on
       role="dialog"
       aria-modal="true"
       aria-label={reel.title}
+      data-lenis-prevent
       className="fixed inset-0 z-50 bg-[#1E1E24]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
       onClick={onClose}
     >

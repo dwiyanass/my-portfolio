@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy, Download, Mail, MessageCircle } from 'lucide-react'
 import { EXPERIENCES, type Lang, PROFILE, SOCIAL_LINKS, UI_COPY } from '../data/portfolio'
 import { Sparkle } from './BrandMarks'
+import { ScrollReveal } from './ScrollReveal'
 
 interface ExperienceAndContactProps {
   lang: Lang
@@ -23,21 +24,25 @@ export const ExperienceAndContact: React.FC<ExperienceAndContactProps> = ({ lang
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-24">
-              <h2 className="heading-tight text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1E1E24]">
-                {UI_COPY.experience.titleBold[lang]}
-              </h2>
-              <p className="heading-tight text-2xl sm:text-3xl font-medium text-[#52525B] mt-1">
-                {UI_COPY.experience.titleRegular[lang]}
-              </p>
-              <p className="mt-3 text-sm sm:text-base text-[#52525B] leading-relaxed">
-                {UI_COPY.experience.subtitle[lang]}
-              </p>
+              <ScrollReveal distance={22}>
+                <h2 className="heading-tight text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1E1E24]">
+                  {UI_COPY.experience.titleBold[lang]}
+                </h2>
+                <p className="heading-tight text-2xl sm:text-3xl font-medium text-[#52525B] mt-1">
+                  {UI_COPY.experience.titleRegular[lang]}
+                </p>
+                <p className="mt-3 text-sm sm:text-base text-[#52525B] leading-relaxed">
+                  {UI_COPY.experience.subtitle[lang]}
+                </p>
+              </ScrollReveal>
             </div>
 
             <div className="lg:col-span-8 divide-y divide-[#1E1E24]/12 border-y border-[#1E1E24]/12">
-              {EXPERIENCES.map((exp) => (
-                <div
+              {EXPERIENCES.map((exp, idx) => (
+                <ScrollReveal
                   key={`${exp.period}-${exp.company}`}
+                  delay={Math.min(idx * 65, 220)}
+                  distance={20}
                   className="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-6 items-start"
                 >
                   <div className="sm:col-span-3">
@@ -54,7 +59,7 @@ export const ExperienceAndContact: React.FC<ExperienceAndContactProps> = ({ lang
                       {exp.highlight[lang]}
                     </p>
                   </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -66,7 +71,7 @@ export const ExperienceAndContact: React.FC<ExperienceAndContactProps> = ({ lang
         <div className="grid grid-cols-1 lg:grid-cols-2">
           {/* Left Yellow Editorial CTA Panel */}
           <div className="px-5 sm:px-10 lg:px-14 xl:px-20 py-12 sm:py-16 lg:py-18 flex flex-col justify-between gap-8">
-            <div className="space-y-5 max-w-xl">
+            <ScrollReveal className="space-y-5 max-w-xl" distance={24}>
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#1E1E24]/75">
                 <Sparkle className="w-3.5 h-3.5" color="#1E1E24" />
                 <span>{UI_COPY.contact.eyebrow[lang]}</span>
@@ -117,10 +122,10 @@ export const ExperienceAndContact: React.FC<ExperienceAndContactProps> = ({ lang
                   </span>
                 </button>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Direct Contact Metadata + PDF Download + Optional Socials */}
-            <div className="pt-6 border-t border-[#1E1E24]/15 space-y-4 max-w-xl">
+            <ScrollReveal delay={100} distance={20} className="pt-6 border-t border-[#1E1E24]/15 space-y-4 max-w-xl">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-0.5 text-sm sm:text-base font-semibold text-[#1E1E24]">
                   <p>{PROFILE.phoneDisplay}</p>
@@ -156,7 +161,7 @@ export const ExperienceAndContact: React.FC<ExperienceAndContactProps> = ({ lang
                   ))}
                 </div>
               )}
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Right Full Studio Portrait Panel (Slide 29 Photo — distinct from About close-up) */}

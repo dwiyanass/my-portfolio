@@ -11,6 +11,7 @@ import {
   ReelDetailModal,
 } from './components/LightboxAndModal'
 import { Navbar } from './components/Navbar'
+import { useSmoothScroll } from './components/ScrollReveal'
 import type { Lang, ShortVideoItem, StaticProject } from './data/portfolio'
 
 export function App() {
@@ -29,6 +30,9 @@ export function App() {
     images: LightboxImage[]
     index: number
   } | null>(null)
+
+  const hasActiveModal = Boolean(selectedProject || selectedReel || lightboxState)
+  useSmoothScroll(hasActiveModal)
 
   useEffect(() => {
     document.documentElement.lang = lang

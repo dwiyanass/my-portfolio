@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Disc3, Maximize2 } from 'lucide-react'
 import { AI_EXPLORATION_DATA, type Lang, UI_COPY } from '../data/portfolio'
 import { ChapterBanner, Sparkle } from './BrandMarks'
 import type { LightboxImage } from './LightboxAndModal'
+import { ScrollReveal } from './ScrollReveal'
 
 interface AiExplorationSectionProps {
   lang: Lang
@@ -53,56 +54,60 @@ export const AiExplorationSection: React.FC<AiExplorationSectionProps> = ({
       <div className="bg-[#1E1E24] text-white py-10 sm:py-14">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
           {/* Intro & Tooling Header */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b border-white/12 items-end">
-            <div className="lg:col-span-7 space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#F4FF7D]">
-                <Sparkle className="w-3.5 h-3.5" color="#F4FF7D" />
-                <span>AI x Human Creative Direction</span>
+          <ScrollReveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b border-white/12 items-end">
+              <div className="lg:col-span-7 space-y-3">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#F4FF7D]">
+                  <Sparkle className="w-3.5 h-3.5" color="#F4FF7D" />
+                  <span>AI x Human Creative Direction</span>
+                </div>
+                <h3
+                  id="ai-lab-heading"
+                  className="heading-tight text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white"
+                >
+                  {UI_COPY.aiLab.headline[lang]}
+                </h3>
+                <p className="text-sm sm:text-base text-white/70 leading-relaxed">
+                  {UI_COPY.aiLab.lead[lang]}
+                </p>
               </div>
-              <h3
-                id="ai-lab-heading"
-                className="heading-tight text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white"
-              >
-                {UI_COPY.aiLab.headline[lang]}
-              </h3>
-              <p className="text-sm sm:text-base text-white/70 leading-relaxed">
-                {UI_COPY.aiLab.lead[lang]}
-              </p>
-            </div>
 
-            <div className="lg:col-span-5 rounded-xl bg-[#26262E] border border-white/10 p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4FF7D]">
-                  {UI_COPY.aiLab.engineLabel[lang]}
-                </p>
-                <p className="text-white/90 mt-0.5">{AI_EXPLORATION_DATA.engines}</p>
-              </div>
-              <div className="pt-2.5 border-t border-white/10">
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4FF7D]">
-                  {UI_COPY.aiLab.finishingLabel[lang]}
-                </p>
-                <p className="text-white/90 mt-0.5">{AI_EXPLORATION_DATA.finishing}</p>
+              <div className="lg:col-span-5 rounded-xl bg-[#26262E] border border-white/10 p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4FF7D]">
+                    {UI_COPY.aiLab.engineLabel[lang]}
+                  </p>
+                  <p className="text-white/90 mt-0.5">{AI_EXPLORATION_DATA.engines}</p>
+                </div>
+                <div className="pt-2.5 border-t border-white/10">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4FF7D]">
+                    {UI_COPY.aiLab.finishingLabel[lang]}
+                  </p>
+                  <p className="text-white/90 mt-0.5">{AI_EXPLORATION_DATA.finishing}</p>
+                </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* 1. PHOTO-TO-PORTRAIT ILLUSTRATION (4-Stage Pipeline with flow arrows ->) */}
           <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div>
-                <h4 className="heading-tight text-xl sm:text-2xl font-extrabold text-white">
-                  {UI_COPY.aiLab.portraitTitle[lang]}
-                </h4>
-                <p className="text-xs sm:text-sm text-white/65 mt-0.5">
-                  {UI_COPY.aiLab.portraitSub[lang]}
-                </p>
+            <ScrollReveal distance={20}>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <h4 className="heading-tight text-xl sm:text-2xl font-extrabold text-white">
+                    {UI_COPY.aiLab.portraitTitle[lang]}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-white/65 mt-0.5">
+                    {UI_COPY.aiLab.portraitSub[lang]}
+                  </p>
+                </div>
+                <span className="font-mono text-xs text-[#F4FF7D]">01 → 02 → 03 → 04</span>
               </div>
-              <span className="font-mono text-xs text-[#F4FF7D]">01 → 02 → 03 → 04</span>
-            </div>
+            </ScrollReveal>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-6">
               {AI_EXPLORATION_DATA.portraitSteps.map((step, idx) => (
-                <div key={step.step} className="relative flex flex-col">
+                <ScrollReveal key={step.step} delay={idx * 75} className="relative flex flex-col">
                   <button
                     id={`ai-portrait-step-${step.step}`}
                     type="button"
@@ -144,13 +149,13 @@ export const AiExplorationSection: React.FC<AiExplorationSectionProps> = ({
                       <ArrowRight className="w-3 h-3 stroke-[2.75]" />
                     </span>
                   )}
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
 
           {/* 2. CUSTOM STICKER PACK */}
-          <div className="space-y-4 pt-8 border-t border-white/12">
+          <ScrollReveal className="space-y-4 pt-8 border-t border-white/12">
             <div>
               <h4 className="heading-tight text-xl sm:text-2xl font-extrabold text-white">
                 {UI_COPY.aiLab.stickerTitle[lang]}
@@ -197,12 +202,12 @@ export const AiExplorationSection: React.FC<AiExplorationSectionProps> = ({
                 </span>
               </button>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* 3 & 4. EQUAL-HEIGHT POSTER & MUSIC + ARTWORK */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-8 border-t border-white/12 items-stretch">
             {/* Poster */}
-            <div className="rounded-2xl bg-[#26262E] border border-white/10 p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <ScrollReveal className="rounded-2xl bg-[#26262E] border border-white/10 p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#F4FF7D] mb-1.5">
                   Poster Design
@@ -243,10 +248,13 @@ export const AiExplorationSection: React.FC<AiExplorationSectionProps> = ({
                   <span>{UI_COPY.aiLab.posterCta[lang]}</span>
                 </button>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Music + Artwork */}
-            <div className="rounded-2xl bg-[#26262E] border border-white/10 p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <ScrollReveal
+              delay={100}
+              className="rounded-2xl bg-[#26262E] border border-white/10 p-5 sm:p-6 flex flex-col justify-between gap-4"
+            >
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#F4FF7D] mb-1.5">
                   Audio & Cover Direction
@@ -289,7 +297,7 @@ export const AiExplorationSection: React.FC<AiExplorationSectionProps> = ({
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>

@@ -13,6 +13,8 @@ import {
   UI_COPY,
 } from '../data/portfolio'
 import { ChapterBanner } from './BrandMarks'
+import { MagneticCard } from './MagneticCard'
+import { ScrollReveal } from './ScrollReveal'
 
 type FormatFilter = 'all' | 'static' | 'reels' | 'youtube'
 type BrandFilter = 'all' | BrandKey
@@ -86,22 +88,25 @@ export const ContentDesignSection: React.FC<ContentDesignSectionProps> = ({
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-9 sm:space-y-10">
           {/* Headline + Metrics Strip */}
           <div className="space-y-6">
-            <div className="max-w-3xl space-y-2.5">
-              <h3
-                id="content-design-heading"
-                className="heading-tight text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1E1E24]"
-              >
-                {UI_COPY.contentDesign.headline[lang]}
-              </h3>
-              <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
-                {UI_COPY.contentDesign.lead[lang]}
-              </p>
-            </div>
+            <ScrollReveal distance={22}>
+              <div className="max-w-3xl space-y-2.5">
+                <h3
+                  id="content-design-heading"
+                  className="heading-tight text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1E1E24]"
+                >
+                  {UI_COPY.contentDesign.headline[lang]}
+                </h3>
+                <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
+                  {UI_COPY.contentDesign.lead[lang]}
+                </p>
+              </div>
+            </ScrollReveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              {CONTENT_METRICS.map((metric) => (
-                <div
+              {CONTENT_METRICS.map((metric, idx) => (
+                <ScrollReveal
                   key={metric.value}
+                  delay={idx * 80}
                   className={`rounded-2xl p-5 border ${
                     metric.highlight
                       ? 'bg-[#F4FF7D] border-[#1E1E24]/15'
@@ -114,20 +119,23 @@ export const ContentDesignSection: React.FC<ContentDesignSectionProps> = ({
                   <p className="mt-2 text-xs sm:text-sm text-[#1E1E24]/80 leading-snug">
                     {metric.label[lang]}
                   </p>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
 
           {/* 3-Step Content Production Workflow */}
           <div className="pt-6 border-t border-[#1E1E24]/10">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#71717A] mb-3.5">
-              {UI_COPY.contentDesign.workflowTitle[lang]}
-            </p>
+            <ScrollReveal distance={18}>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#71717A] mb-3.5">
+                {UI_COPY.contentDesign.workflowTitle[lang]}
+              </p>
+            </ScrollReveal>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              {CONTENT_WORKFLOW.map((step) => (
-                <div
+              {CONTENT_WORKFLOW.map((step, idx) => (
+                <ScrollReveal
                   key={step.step}
+                  delay={idx * 80}
                   className="bg-white rounded-xl border border-[#1E1E24]/10 p-4 sm:p-5 space-y-2"
                 >
                   <div className="flex items-center justify-between">
@@ -142,7 +150,7 @@ export const ContentDesignSection: React.FC<ContentDesignSectionProps> = ({
                   <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
                     {step.desc[lang]}
                   </p>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -228,11 +236,19 @@ export const ContentDesignSection: React.FC<ContentDesignSectionProps> = ({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {filteredStatic.map((project) => (
-                  <article
+                {filteredStatic.map((project, idx) => (
+                  <ScrollReveal
                     key={project.id}
-                    className="group rounded-2xl border border-[#1E1E24]/12 bg-white overflow-hidden flex flex-col editorial-card"
+                    delay={(idx % 3) * 75}
+                    className="flex"
                   >
+                    <MagneticCard
+                      strength={9}
+                      tilt={4}
+                      scale={1.016}
+                      className="w-full h-full rounded-2xl"
+                    >
+                      <article className="group w-full h-full rounded-2xl border border-[#1E1E24]/12 bg-white overflow-hidden flex flex-col">
                     <button
                       id={`project-card-${project.id}`}
                       type="button"
@@ -312,7 +328,9 @@ export const ContentDesignSection: React.FC<ContentDesignSectionProps> = ({
                         </div>
                       </div>
                     </button>
-                  </article>
+                      </article>
+                    </MagneticCard>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>
@@ -320,7 +338,7 @@ export const ContentDesignSection: React.FC<ContentDesignSectionProps> = ({
 
           {/* SHORT-FORM VIDEO REELS (9:16 POSTER STRIP — 6 COLS DESKTOP / 3 TABLET / SWIPE MOBILE) */}
           {filteredReels.length > 0 && (
-            <div className="space-y-4 pt-2">
+            <ScrollReveal className="space-y-4 pt-2">
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
                   <h4 className="font-display font-bold text-lg sm:text-xl text-[#1E1E24]">
@@ -347,38 +365,45 @@ export const ContentDesignSection: React.FC<ContentDesignSectionProps> = ({
                     className="group w-[44vw] max-w-[185px] shrink-0 snap-start sm:w-auto sm:max-w-none text-left flex flex-col cursor-pointer focus:outline-none"
                   >
                     {/* Large 9:16 Vertical Poster */}
-                    <div className="relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#1E1E24] border border-[#1E1E24]/12 editorial-card">
-                      <img
-                        src={video.thumbnail}
-                        alt={video.title}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        decoding="async"
-                      />
+                    <MagneticCard
+                      strength={8}
+                      tilt={5}
+                      scale={1.022}
+                      className="w-full rounded-xl"
+                    >
+                      <div className="relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#1E1E24] border border-[#1E1E24]/12">
+                        <img
+                          src={video.thumbnail}
+                          alt={video.title}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          decoding="async"
+                        />
 
-                      {/* Subtle top tag */}
-                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#1E1E24]/80 text-white text-[10px] font-semibold backdrop-blur-xs">
-                        {video.tag[lang]}
-                      </span>
+                        {/* Subtle top tag */}
+                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#1E1E24]/80 text-white text-[10px] font-semibold backdrop-blur-xs">
+                          {video.tag[lang]}
+                        </span>
 
-                      {/* Play badge + Desktop hover details */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#1E1E24]/90 via-[#1E1E24]/25 to-transparent opacity-80 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-3">
-                        <div />
-                        <div className="flex justify-center">
-                          <span className="w-10 h-10 rounded-full bg-[#F4FF7D] text-[#1E1E24] flex items-center justify-center shadow-md transition-transform duration-200 group-hover:scale-110">
-                            <Play className="w-4 h-4 fill-current ml-0.5" />
-                          </span>
-                        </div>
-                        <div className="space-y-1">
-                          <p className="hidden lg:block text-[11px] text-white/90 leading-snug line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                            {video.content[lang]}
-                          </p>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#F4FF7D]">
-                            <span>{UI_COPY.contentDesign.viewDetails[lang]}</span>
-                            <ArrowUpRight className="w-3 h-3" />
-                          </span>
+                        {/* Play badge + Desktop hover details */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#1E1E24]/90 via-[#1E1E24]/25 to-transparent opacity-80 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-3">
+                          <div />
+                          <div className="flex justify-center">
+                            <span className="w-10 h-10 rounded-full bg-[#F4FF7D] text-[#1E1E24] flex items-center justify-center shadow-md transition-transform duration-200 group-hover:scale-110">
+                              <Play className="w-4 h-4 fill-current ml-0.5" />
+                            </span>
+                          </div>
+                          <div className="space-y-1">
+                            <p className="hidden lg:block text-[11px] text-white/90 leading-snug line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                              {video.content[lang]}
+                            </p>
+                            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#F4FF7D]">
+                              <span>{UI_COPY.contentDesign.viewDetails[lang]}</span>
+                              <ArrowUpRight className="w-3 h-3" />
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    </MagneticCard>
 
                     {/* Title & Brand directly below poster */}
                     <div className="mt-2.5 space-y-0.5 px-0.5">
@@ -392,12 +417,12 @@ export const ContentDesignSection: React.FC<ContentDesignSectionProps> = ({
                   </button>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
           )}
 
           {/* LONG-FORM YOUTUBE (16:9) */}
           {showYoutube && (
-            <div className="pt-2">
+            <ScrollReveal className="pt-2">
               <div className="surface-paper rounded-2xl border border-[#1E1E24]/12 p-5 sm:p-6 space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
@@ -425,30 +450,37 @@ export const ContentDesignSection: React.FC<ContentDesignSectionProps> = ({
                 {/* 2 High-CTR Episode Thumbnails side-by-side */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {LONG_VIDEO_SERIES.thumbnails.map((thumb) => (
-                    <a
+                    <MagneticCard
                       key={thumb.label}
-                      href={LONG_VIDEO_SERIES.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group relative rounded-xl overflow-hidden border border-[#1E1E24]/12 bg-[#1E1E24]"
+                      strength={9}
+                      tilt={3.5}
+                      scale={1.016}
+                      className="rounded-xl"
                     >
-                      <img
-                        src={thumb.image}
-                        alt={thumb.label}
-                        className="w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                        decoding="async"
-                      />
-                      <div className="absolute inset-0 bg-[#1E1E24]/0 group-hover:bg-[#1E1E24]/35 transition-colors flex items-center justify-center">
-                        <span className="opacity-0 group-hover:opacity-100 transition-opacity w-12 h-12 rounded-full bg-[#F4FF7D] text-[#1E1E24] flex items-center justify-center shadow-lg">
-                          <Play className="w-5 h-5 fill-current ml-0.5" />
-                        </span>
-                      </div>
-                      <div className="bg-white px-4 py-2 border-t border-[#1E1E24]/8">
-                        <p className="text-xs sm:text-sm font-semibold text-[#1E1E24]">
-                          {thumb.label}
-                        </p>
-                      </div>
-                    </a>
+                      <a
+                        href={LONG_VIDEO_SERIES.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative block w-full h-full rounded-xl overflow-hidden border border-[#1E1E24]/12 bg-[#1E1E24]"
+                      >
+                        <img
+                          src={thumb.image}
+                          alt={thumb.label}
+                          className="w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          decoding="async"
+                        />
+                        <div className="absolute inset-0 bg-[#1E1E24]/0 group-hover:bg-[#1E1E24]/35 transition-colors flex items-center justify-center">
+                          <span className="opacity-0 group-hover:opacity-100 transition-opacity w-12 h-12 rounded-full bg-[#F4FF7D] text-[#1E1E24] flex items-center justify-center shadow-lg">
+                            <Play className="w-5 h-5 fill-current ml-0.5" />
+                          </span>
+                        </div>
+                        <div className="bg-white px-4 py-2 border-t border-[#1E1E24]/8">
+                          <p className="text-xs sm:text-sm font-semibold text-[#1E1E24]">
+                            {thumb.label}
+                          </p>
+                        </div>
+                      </a>
+                    </MagneticCard>
                   ))}
                 </div>
 
@@ -462,7 +494,7 @@ export const ContentDesignSection: React.FC<ContentDesignSectionProps> = ({
                   </p>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           )}
         </div>
       </div>
