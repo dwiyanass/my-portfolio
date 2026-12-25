@@ -676,7 +676,7 @@ export const SHORT_VIDEOS: ShortVideoItem[] = [
     },
     role: { en: 'Concept, Graphic Layout, Video Editing & Motion Graphics', id: 'Konsep, Layout Grafis, Editing & Motion Graphics' },
     thumbnail: '/images/video/reel-ppdb.webp',
-    url: 'https://q.me-qr.com/xszg14aa',
+    url: 'https://www.instagram.com/reel/DCYIixoRcp7/?jplx=MWMyemk3c2t2bDlrNw==',
   },
   {
     id: 'reel-daker-bedah',
