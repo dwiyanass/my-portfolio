@@ -650,7 +650,7 @@ export const SHORT_VIDEOS: ShortVideoItem[] = [
     },
     role: { en: 'Concept, Video Shooting, Video Editing & Motion Graphics', id: 'Konsep, Shooting, Editing & Motion Graphics' },
     thumbnail: '/images/video/reel-eid.webp',
-    url: 'https://q.me-qr.com/sdwlueks',
+    url: 'https://www.instagram.com/reel/DWHC1j0gco9/?knvt=bmhueTZud204cXpy',
   },
   {
     id: 'reel-pov',
